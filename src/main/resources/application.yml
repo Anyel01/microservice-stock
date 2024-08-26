@@ -1,0 +1,11 @@
+server:
+  port: 8090
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost/Bootcamp2024
+    username: root
+    password: Anyelo1093295498
+  jpa:
+    hibernate:
+      ddl-auto: update
