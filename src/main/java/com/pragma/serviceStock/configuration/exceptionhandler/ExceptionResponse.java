@@ -1,7 +1,10 @@
 package com.pragma.serviceStock.configuration.exceptionhandler;
 
+import lombok.Getter;
+
 import java.time.LocalDateTime;
 
+@Getter
 public class ExceptionResponse {
     private final String message;
     private final String status;
@@ -13,15 +16,4 @@ public class ExceptionResponse {
         this.timestamp = timestamp;
     }
 
-    public String getMessage() {
-        return message;
-    }
-
-    public String getStatus() {
-        return status;
-    }
-
-    public LocalDateTime getTimestamp() {
-        return timestamp;
-    }
 }

@@ -13,13 +13,19 @@ public class Categoria {
     private String name;
     private String description;
 
+    // Constructor sin parámetros
+    public Categoria() {
+    }
+
+    // Constructor con parámetros
     public Categoria(String id, String name, String description) {
         this.id = id;
         this.name = name;
         this.description = description;
     }
 
-    public Categoria(String number, String name, String description, List<Object> objects) {
+    // Constructor con parámetros adicionales
+    public Categoria(String id, String name, String description, List<Object> objects) {
         this.id = id;
         this.name = name;
         this.description = description;

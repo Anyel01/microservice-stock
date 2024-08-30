@@ -1,12 +1,20 @@
 package com.pragma.serviceStock.adapters.driven.jpa.mysql.entity;
 
+import lombok.Getter;
+import lombok.Setter;
+
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 
+@Getter
+@Setter
 @Entity
 public class ArticuloEntity {
+
+    public ArticuloEntity() {
+    }
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -16,6 +24,5 @@ public class ArticuloEntity {
     private Integer amount;
     private Double price;
 
-    // Getters and setters
-    // Constructor
+
 }

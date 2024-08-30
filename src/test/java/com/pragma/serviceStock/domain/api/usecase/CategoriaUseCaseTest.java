@@ -22,7 +22,7 @@ class CategoriaUseCaseTest {
 
     @BeforeEach
     void setUp() {
-        MockitoAnnotations.initMocks(this);
+        MockitoAnnotations.openMocks(this);
         categoriaUseCase = new CategoriaUseCase(categoriaPersistencePort);
     }
 

@@ -40,4 +40,6 @@ public class ArticuloUseCase implements IArticuloServicePort {
     public Optional<Articulo> getArticuloById(Long id) {
         return articuloPersistencePort.getArticuloById(id);
     }
+
+
 }

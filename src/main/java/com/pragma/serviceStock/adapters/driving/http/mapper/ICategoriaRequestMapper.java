@@ -6,6 +6,8 @@ import com.pragma.serviceStock.domain.model.Categoria;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
+
+
 @Mapper(componentModel = "spring")
 public interface ICategoriaRequestMapper {
 

@@ -1,6 +1,5 @@
 package com.pragma.serviceStock.domain.api.usecase;
 
-
 import com.pragma.serviceStock.domain.model.Articulo;
 import com.pragma.serviceStock.domain.spi.IArticuloPersistencePort;
 import org.junit.jupiter.api.BeforeEach;
@@ -9,20 +8,21 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.mockito.ArgumentMatchers.any;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.*;
 
 class ArticuloUseCaseTest {
 
-    @InjectMocks
-    private ArticuloUseCase articuloUseCase;
-
     @Mock
     private IArticuloPersistencePort articuloPersistencePort;
+
+    @InjectMocks
+    private ArticuloUseCase articuloUseCase;
 
     @BeforeEach
     void setUp() {
@@ -30,61 +30,59 @@ class ArticuloUseCaseTest {
     }
 
     @Test
-    void testSaveArticulo() {
-        Articulo articulo = new Articulo(1L, "Articulo1", "Descripción", 10, 100.0, 1L, 1L);
-        when(articuloPersistencePort.saveArticulo(any(Articulo.class))).thenReturn(articulo);
+    void addArticuloTest() {
+        Articulo articulo = new Articulo(1L, "Articulo 1", "Description 1", 10, 100.0);
+        when(articuloPersistencePort.addArticulo(articulo)).thenReturn(articulo);
 
-        Articulo result = articuloUseCase.saveArticulo(articulo);
+        Articulo result = articuloUseCase.addArticulo(articulo);
 
         assertEquals(articulo, result);
-        verify(articuloPersistencePort, times(1)).saveArticulo(articulo);
+        verify(articuloPersistencePort, times(1)).addArticulo(articulo);
     }
 
     @Test
-    void testGetArticuloById() {
-        Articulo articulo = new Articulo(1L, "Articulo1", "Descripción", 10, 100.0, 1L, 1L);
-        when(articuloPersistencePort.getArticuloById(1L)).thenReturn(Optional.of(articulo));
+    void updateArticuloTest() {
+        Articulo articulo = new Articulo(1L, "Articulo 1", "Description 1", 10, 100.0);
+        when(articuloPersistencePort.updateArticulo(articulo)).thenReturn(articulo);
 
-        Optional<Articulo> result = articuloUseCase.getArticuloById(1L);
+        Articulo result = articuloUseCase.updateArticulo(articulo);
 
-        assertEquals(Optional.of(articulo), result);
-        verify(articuloPersistencePort, times(1)).getArticuloById(1L);
+        assertEquals(articulo, result);
+        verify(articuloPersistencePort, times(1)).updateArticulo(articulo);
     }
 
     @Test
-    void testGetAllArticulos() {
-        List<Articulo> articulos = List.of(
-                new Articulo(1L, "Articulo1", "Descripción", 10, 100.0, 1L, 1L),
-                new Articulo(2L, "Articulo2", "Descripción2", 5, 50.0, 2L, 2L)
+    void deleteArticuloTest() {
+        Long articuloId = 1L;
+        doNothing().when(articuloPersistencePort).deleteArticulo(articuloId);
+
+        articuloUseCase.deleteArticulo(articuloId);
+
+        verify(articuloPersistencePort, times(1)).deleteArticulo(articuloId);
+    }
+
+    @Test
+    void getAllArticulosTest() {
+        List<Articulo> expectedArticulos = Arrays.asList(
+                new Articulo(1L, "Articulo 1", "Description 1", 10, 100.0),
+                new Articulo(2L, "Articulo 2", "Description 2", 5, 50.0)
         );
-        when(articuloPersistencePort.getAllArticulos()).thenReturn(articulos);
+        when(articuloPersistencePort.getAllArticulos()).thenReturn(expectedArticulos);
 
-        List<Articulo> result = articuloUseCase.getAllArticulos();
+        List<Articulo> actualArticulos = articuloUseCase.getAllArticulos();
 
-        assertEquals(articulos, result);
-        verify(articuloPersistencePort, times(1)).getAllArticulos();
+        assertEquals(expectedArticulos, actualArticulos);
     }
 
     @Test
-    void testDeleteArticuloById() {
-        doNothing().when(articuloPersistencePort).deleteArticuloById(1L);
+    void getArticuloByIdTest() {
+        Long articuloId = 1L;
+        Articulo expectedArticulo = new Articulo(articuloId, "Articulo 1", "Description 1", 10, 100.0);
+        when(articuloPersistencePort.getArticuloById(articuloId)).thenReturn(Optional.of(expectedArticulo));
 
-        articuloUseCase.deleteArticuloById(1L);
+        Optional<Articulo> actualArticulo = articuloUseCase.getArticuloById(articuloId);
 
-        verify(articuloPersistencePort, times(1)).deleteArticuloById(1L);
-    }
-
-    @Test
-    void testGetArticulosOrderedBy() {
-        List<Articulo> articulos = List.of(
-                new Articulo(1L, "Articulo1", "Descripción", 10, 100.0, 1L, 1L),
-                new Articulo(2L, "Articulo2", "Descripción2", 5, 50.0, 2L, 2L)
-        );
-        when(articuloPersistencePort.getArticulosOrderedBy("nombre", "asc")).thenReturn(articulos);
-
-        List<Articulo> result = articuloUseCase.getArticulosOrderedBy("nombre", "asc");
-
-        assertEquals(articulos, result);
-        verify(articuloPersistencePort, times(1)).getArticulosOrderedBy("nombre", "asc");
+        assertTrue(actualArticulo.isPresent());
+        assertEquals(expectedArticulo, actualArticulo.get());
     }
 }
