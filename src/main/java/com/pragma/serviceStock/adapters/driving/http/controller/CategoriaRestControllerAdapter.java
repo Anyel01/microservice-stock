@@ -13,9 +13,10 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/bootcamp")
+@RequestMapping("/categoria")
 @RequiredArgsConstructor
 public class CategoriaRestControllerAdapter {
+
     private final ICategoriaServicePort categoriaServicePort;
     private final ICategoriaRequestMapper categoriaRequestMapper;
     private final ICategoriaResponseMapper categoriaResponseMapper;
@@ -26,13 +27,4 @@ public class CategoriaRestControllerAdapter {
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
-    @GetMapping("/search/{categoriaName}")
-    public ResponseEntity<CategoriaResponse> getCategoria(@PathVariable String categoriaName) {
-        return ResponseEntity.ok(categoriaResponseMapper.toCategoriaResponse(categoriaServicePort.getCategoria(categoriaName)));
-    }
-
-    @GetMapping("/")
-    public ResponseEntity<List<CategoriaResponse>> getAllCategorias(@RequestParam Integer page, @RequestParam Integer size) {
-        return ResponseEntity.ok(categoriaResponseMapper.toCategoriaResponseList(categoriaServicePort.getAllCategorias(page, size)));
-    }
 }

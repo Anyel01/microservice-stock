@@ -1,7 +1,7 @@
 package com.pragma.serviceStock.domain.exception;
 
-public class DuplicateCategoryException extends RuntimeException {
-  public DuplicateCategoryException(String message) {
+public class DuplicateCategoriaException extends RuntimeException {
+  public DuplicateCategoriaException(String message) {
     super(message);
   }
 }

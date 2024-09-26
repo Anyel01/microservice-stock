@@ -8,7 +8,5 @@ import java.util.Optional;
 public interface ICategoriaRepository extends JpaRepository<CategoriaEntity, Long> {
 
 
-    Optional<CategoriaEntity> findByNameContaining(String name);
-
     Optional<CategoriaEntity> findByName(String name);
 }
