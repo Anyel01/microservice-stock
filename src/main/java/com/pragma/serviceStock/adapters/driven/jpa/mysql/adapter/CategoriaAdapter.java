@@ -9,7 +9,11 @@ import com.pragma.serviceStock.adapters.driven.jpa.mysql.repository.ICategoriaRe
 import com.pragma.serviceStock.domain.model.Categoria;
 import com.pragma.serviceStock.domain.spi.ICategoriaPersistencePort;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 
+import java.util.List;
 
 @RequiredArgsConstructor
 public class CategoriaAdapter implements ICategoriaPersistencePort {
@@ -41,7 +45,39 @@ public class CategoriaAdapter implements ICategoriaPersistencePort {
         }
     }
 
+    @Override
+    public Categoria getCategoria(String name) {
+        CategoriaEntity categoriaEntity = categoriaRepository.findByName(name)
+                .orElseThrow(() -> new ElementNotFoundException("Categoría no encontrada con el nombre: " + name));
+        return categoriaEntityMapper.toModel(categoriaEntity);
+    }
+
+    @Override
+    public List<Categoria> getAllCategorias(Integer page, Integer size) {
+        Pageable pageable = PageRequest.of(page, size, Sort.by("name").ascending());
+        List<CategoriaEntity> categorias = categoriaRepository.findAll(pageable).getContent();
+        if (categorias.isEmpty()) {
+            throw new NoDataFoundException();
+        }
+        return categoriaEntityMapper.toModelList(categorias);
+    }
+
+    @Override
+    public List<Categoria> getCategorias(Pageable pageable) {
+        List<CategoriaEntity> categorias = categoriaRepository.findAll(pageable).getContent();
+        if (categorias.isEmpty()) {
+            throw new NoDataFoundException();
+        }
+        return categoriaEntityMapper.toModelList(categorias);
+    }
+
+    @Override
+    public List<Categoria> getCategorias(Integer page, Integer size, boolean asc) {
+        Pageable pagination = PageRequest.of(page, size, asc ? Sort.by("name").ascending() : Sort.by("name").descending());
+        List<CategoriaEntity> categorias = categoriaRepository.findAll(pagination).getContent();
+        if (categorias.isEmpty()) {
+            throw new NoDataFoundException();
+        }
+        return categoriaEntityMapper.toModelList(categorias);
+    }
 }
-
-
-

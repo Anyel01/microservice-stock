@@ -27,4 +27,19 @@ public class CategoriaRestControllerAdapter {
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
+    @GetMapping("/search/{categoriaName}")
+    public ResponseEntity<CategoriaResponse> getCategoria(@PathVariable String categoriaName) {
+        CategoriaResponse categoriaResponse = categoriaResponseMapper.toCategoriaResponse(categoriaServicePort.getCategoria(categoriaName));
+        return ResponseEntity.ok(categoriaResponse);
+    }
+
+    @GetMapping("/searchAll")
+    public ResponseEntity<List<CategoriaResponse>> getAllCategorias(
+            @RequestParam(value = "page", defaultValue = "0") int page,
+            @RequestParam(value = "size", defaultValue = "10") int size,
+            @RequestParam(value = "asc", defaultValue = "true") boolean asc) {
+        List<CategoriaResponse> categoriaResponses = categoriaResponseMapper
+                .toCategoriaResponseList(categoriaServicePort.getCategorias(page, size, asc));
+        return ResponseEntity.ok(categoriaResponses);
+    }
 }
